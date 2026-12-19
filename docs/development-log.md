@@ -184,3 +184,23 @@ the first line of code to the finished app.
   stopped the "Add task" button from wrapping on phones.
 - Verified: lint clean, build passes, all 54 new checks pass, and the step
   4-7 suites were re-run and still pass.
+
+## Step 9: README, screenshots and final verification
+
+- Rewrote `README.md` as complete project documentation: features, tech stack,
+  how to run it, scripts, how the mock API and data flow work, endpoint table,
+  what is stored in `localStorage` and how to reset it, routes and task query
+  parameters, the full folder structure, a checklist mapping every assignment
+  requirement (including the two bonus items) to files, and verification notes.
+- Added fresh screenshots in `docs/screenshots/`: dashboard, tasks with
+  search/filter/sort applied, the delete-course portal modal, Profile &
+  Settings in dark mode, and the tasks page on a phone.
+- Final verification on a fresh production build:
+  - `npm run lint` is clean;
+  - `npm run build` succeeds;
+  - `node scripts/check-mock-api.mjs` passes all endpoint checks;
+  - all five browser verification suites pass (158 checks in total): courses
+    CRUD and modal, tasks CRUD and quick status, search/filter/sort, profile
+    and theme, loading/error/success states and responsive layout.
+- Checked that the repository contains only project files; the course
+  reference PDFs, archives and whiteboard photos are ignored.
