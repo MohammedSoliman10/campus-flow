@@ -34,6 +34,7 @@ The app opens on <http://localhost:5173>.
 | `npm run build`   | Create a production build in `dist/`         |
 | `npm run preview` | Serve the production build locally           |
 | `npm run lint`    | Check the code with oxlint                   |
+| `node scripts/check-mock-api.mjs` | Check the mock API without a browser |
 
 ## Tech stack
 
@@ -50,14 +51,36 @@ The app opens on <http://localhost:5173>.
 
 ```text
 src/
-  api/          Axios client and the local mock backend
+  api/          Axios client, the local mock backend and one API file per resource
   components/   Reusable pieces of UI (Sidebar, PageHeader, ...)
-  context/      Shared app state (courses, tasks, profile)
+  context/      Shared app state (campusContext, CampusProvider, useCampus)
+  data/         Seed data (courses, tasks, profile) for the first run
   layouts/      The page frame (sidebar + content area)
   pages/        One file per screen
   router.jsx    All routes of the app
   index.css     Global styles and theme colours
+scripts/
+  check-mock-api.mjs  Checks the mock backend from the command line
 ```
+
+## How data flows
+
+The assignment has no real backend, so the app ships with a small mock backend
+that behaves like one:
+
+```text
+page  ->  useCampus()  ->  CampusProvider  ->  Axios client  ->  mockBackend  ->  localStorage
+```
+
+- `src/api/httpClient.js` is a real Axios instance whose adapter is swapped for
+  `src/api/mockBackend.js`. The mock backend answers the same REST requests a
+  real server would (`GET/POST/PUT/DELETE`), with status codes and a JSON body,
+  and keeps the data in `localStorage` so it survives a page reload.
+- `src/context/CampusProvider.jsx` loads courses, tasks and the profile once and
+  holds all the actions (`addCourse`, `changeTaskStatus`, ...). A page calls an
+  action; the action calls the API, then updates the shared state.
+- To point the app at a real server later, only `src/api/httpClient.js` needs to
+  change (remove the custom adapter and set `baseURL`).
 
 ## Routes
 
