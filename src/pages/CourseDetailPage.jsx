@@ -157,8 +157,9 @@ export default function CourseDetailPage() {
                               {task.title}
                             </Link>
                             <p className={styles.taskMeta}>
-                              {formatDate(task.dueDate)} ·{" "}
-                              {describeDueDate(task.dueDate)}
+                              {formatDate(task.dueDate)}
+                              {task.status !== "completed" &&
+                                ` · ${describeDueDate(task.dueDate)}`}
                             </p>
                           </div>
 

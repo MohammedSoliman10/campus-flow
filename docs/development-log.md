@@ -76,3 +76,33 @@ the first line of code to the finished app.
   from the detail page, delete from the list (with task warning), Escape and
   focus behaviour of the portal modal, unknown course ids, and dashboard
   totals after deleting. All 23 checks pass with no browser errors.
+
+## Step 5: tasks management (CRUD)
+
+- Built the **Tasks** page: each task row shows its title, course, due date
+  with a "Due tomorrow" style hint (red when overdue and not completed), a
+  priority badge, an inline status dropdown and View / Edit / Delete buttons.
+  Rows are listed nearest due date first for now.
+- Added **`StatusSelect`**: changing the dropdown sends
+  `PATCH /tasks/:id/status` through the shared context and shows a success
+  notice ("... is now Completed."). It is reused on the task list and the
+  task detail page.
+- Built the **task form** for `/tasks/new` and `/tasks/:taskId/edit`:
+  - title, description, course dropdown, due date, priority and status;
+  - validation messages for title, course and due date;
+  - autofocus on the title field (`useRef`);
+  - `/tasks/new?courseId=4` (the "Add task" button on a course page)
+    preselects that course;
+  - if there are no courses yet, the form explains that a course is needed
+    first and disables saving.
+- Built the **task detail** page: description, linked course, due date,
+  priority badge, instant status dropdown, and Edit / Delete buttons.
+- Deleting a task opens the same `ConfirmModal` portal dialog, and returns to
+  the list with a notice after deleting from the detail page.
+- On course pages, completed tasks no longer show "x days overdue" next to
+  their due date.
+- Verified with headless Chrome: 9 seed tasks listed, quick status change
+  saved and kept after reload, form validation and autofocus, task created
+  from a course page with the course preselected, edit, status change on the
+  detail page, delete from detail and from the list, unknown task ids, and no
+  browser errors. All 31 checks pass.

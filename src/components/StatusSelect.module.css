@@ -1,0 +1,18 @@
+.wrapper {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.select {
+  width: auto;
+  min-width: 7.5rem;
+  padding: 0.3rem 0.45rem;
+  font-size: 0.82rem;
+}
+
+.error {
+  max-width: 12rem;
+  font-size: 0.75rem;
+  color: var(--color-danger);
+}
