@@ -42,7 +42,7 @@ export default function CourseFormPage() {
                 : "Add a course to your semester."
             }
           />
-          <CourseForm course={course} />
+          <CourseForm key={course?.id ?? "new"} course={course} />
         </>
       )}
     </LoadStatus>

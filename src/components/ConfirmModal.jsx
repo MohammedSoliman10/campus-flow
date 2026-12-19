@@ -15,8 +15,9 @@ import styles from "./ConfirmModal.module.css";
   Points for keyboard users:
   - focus moves to Cancel when the dialog opens (useRef), so pressing Enter
     by accident does not delete anything;
-  - Escape closes the dialog;
-  - clicking the dark backdrop closes it too.
+  - Tab and Shift+Tab stay inside the dialog;
+  - Escape or a click on the dark backdrop closes the dialog;
+  - when it closes, focus returns to the button that opened it.
 */
 export default function ConfirmModal({
   title,
@@ -29,15 +30,53 @@ export default function ConfirmModal({
   onCancel,
 }) {
   const cancelButtonRef = useRef(null);
+  const confirmButtonRef = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
+    const previouslyFocused = document.activeElement;
     cancelButtonRef.current?.focus();
+
+    // When the dialog closes, put focus back on the button that opened it.
+    return () => {
+      if (previouslyFocused instanceof HTMLElement) {
+        previouslyFocused.focus();
+      }
+    };
   }, []);
+
+  // If deleting fails both buttons were disabled while busy; when they are
+  // enabled again, move focus back into the dialog so keyboard users can
+  // retry or cancel.
+  useEffect(() => {
+    if (!isBusy && errorMessage) {
+      confirmButtonRef.current?.focus();
+    }
+  }, [isBusy, errorMessage]);
 
   useEffect(() => {
     function handleKeyDown(event) {
       if (event.key === "Escape" && !isBusy) {
         onCancel();
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+
+      const buttons = dialogRef.current?.querySelectorAll(
+        "button:not(:disabled)"
+      );
+      if (!buttons || buttons.length === 0) return;
+
+      const firstButton = buttons[0];
+      const lastButton = buttons[buttons.length - 1];
+
+      if (event.shiftKey && document.activeElement === firstButton) {
+        event.preventDefault();
+        lastButton.focus();
+      } else if (!event.shiftKey && document.activeElement === lastButton) {
+        event.preventDefault();
+        firstButton.focus();
       }
     }
 
@@ -57,6 +96,7 @@ export default function ConfirmModal({
         aria-modal="true"
         aria-labelledby="confirm-modal-title"
         aria-describedby="confirm-modal-message"
+        ref={dialogRef}
         onClick={(event) => event.stopPropagation()}
       >
         <h2 id="confirm-modal-title">{title}</h2>
@@ -83,6 +123,7 @@ export default function ConfirmModal({
           <button
             type="button"
             className="btn btn-danger"
+            ref={confirmButtonRef}
             onClick={onConfirm}
             disabled={isBusy}
           >

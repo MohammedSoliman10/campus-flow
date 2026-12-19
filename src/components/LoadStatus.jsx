@@ -7,7 +7,7 @@ import styles from "./LoadStatus.module.css";
       ...the page content...
     </LoadStatus>
 
-  - loading -> "Loading..."
+  - loading -> a small spinner and "Loading your campus data..."
   - error   -> a message and a "Try again" button
   - ready   -> the children
 */

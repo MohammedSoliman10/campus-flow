@@ -68,6 +68,11 @@
   font-size: 1.1rem;
 }
 
+.panelHeader a {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
 .taskItem {
   display: flex;
   align-items: center;

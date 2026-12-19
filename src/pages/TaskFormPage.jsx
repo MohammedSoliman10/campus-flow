@@ -51,7 +51,7 @@ export default function TaskFormPage() {
                 : "Add something you need to get done."
             }
           />
-          <TaskForm task={task} />
+          <TaskForm key={task?.id ?? "new"} task={task} />
         </>
       )}
     </LoadStatus>

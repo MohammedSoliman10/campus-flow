@@ -112,12 +112,26 @@ export default function TasksPage() {
       <LoadStatus isLoading={isLoading} error={loadError} onRetry={reload}>
         {tasks.length === 0 ? (
           <div className={styles.empty}>
-            <p>
-              No tasks yet. Add your first task to start tracking your work.
-            </p>
-            <Link to="/tasks/new" className="btn btn-primary">
-              Add a task
-            </Link>
+            {courses.length === 0 ? (
+              <>
+                <p>
+                  No courses or tasks yet. Add your first course to start
+                  planning your semester.
+                </p>
+                <Link to="/courses/new" className="btn btn-primary">
+                  Add a course
+                </Link>
+              </>
+            ) : (
+              <>
+                <p>
+                  No tasks yet. Add your first task to start tracking your work.
+                </p>
+                <Link to="/tasks/new" className="btn btn-primary">
+                  Add a task
+                </Link>
+              </>
+            )}
           </div>
         ) : (
           <>

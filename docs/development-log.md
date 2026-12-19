@@ -153,3 +153,34 @@ the first line of code to the finished app.
   theme applied only on save, storage updated, summary refreshed, dark theme
   restored before data loads on reload, dark theme across dashboard / courses
   / tasks, switching back to Light, and no browser errors. All 28 checks pass.
+
+## Step 8: loading, error and success states, accessibility and responsive pass
+
+- **Loading:** every data page uses `LoadStatus`, which now shows a small
+  spinner (disabled for users who prefer reduced motion) next to the loading
+  text. Submit buttons show "Saving..." and the delete dialog shows
+  "Deleting..." with both buttons disabled while the request runs.
+- **Errors:** checked the failure paths by temporarily corrupting the mock
+  database in `localStorage`:
+  - a failed page load shows "Could not load your data", and **Try again**
+    reloads everything and clears the error;
+  - a failed delete keeps the dialog open, shows the API error inside it,
+    re-enables both buttons and moves focus back to the confirm button;
+  - a failed quick status change shows the error next to the dropdown and
+    keeps the task's old status.
+- **Success:** the green notice can be dismissed with its close button, and
+  disappears by itself after 4 seconds.
+- **Keyboard & accessibility:** `ConfirmModal` now keeps Tab / Shift+Tab
+  inside the dialog, returns focus to the button that opened it when it
+  closes, and puts focus back in the dialog if an action fails. Checked that
+  the sidebar marks the current page with `aria-current`.
+- **Edge cases:** edit forms are keyed by record id so changing the URL from
+  one edit page to another (e.g. `/tasks/1/edit` to `/tasks/2/edit`) loads
+  the right record; with no courses, the Tasks page points to "Add a course",
+  and the task form explains that a course is needed first and disables save.
+- **Responsive:** checked all 11 routes at 768px and 390px wide for
+  horizontal overflow (none), reviewed mobile screenshots of the dashboard,
+  courses, course detail, tasks, task detail, profile and delete dialog, and
+  stopped the "Add task" button from wrapping on phones.
+- Verified: lint clean, build passes, all 54 new checks pass, and the step
+  4-7 suites were re-run and still pass.
