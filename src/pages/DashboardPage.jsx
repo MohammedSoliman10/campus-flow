@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 
 import Badge from "../components/Badge.jsx";
+import LoadStatus from "../components/LoadStatus.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import StatCard from "../components/StatCard.jsx";
 import {
@@ -56,18 +57,7 @@ export default function DashboardPage() {
         subtitle={`Welcome back, ${firstName}. Here is your semester at a glance.`}
       />
 
-      {isLoading && <p>Loading your campus data...</p>}
-
-      {loadError && (
-        <div className={styles.errorBox} role="alert">
-          <p>Could not load your data: {loadError}</p>
-          <button type="button" onClick={reload}>
-            Try again
-          </button>
-        </div>
-      )}
-
-      {!isLoading && !loadError && (
+      <LoadStatus isLoading={isLoading} error={loadError} onRetry={reload}>
         <>
           <section className={styles.statsGrid} aria-label="Summary">
             <StatCard label="Total courses" value={courses.length} />
@@ -186,7 +176,7 @@ export default function DashboardPage() {
             </Link>
           </section>
         </>
-      )}
+      </LoadStatus>
     </>
   );
 }

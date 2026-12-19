@@ -52,13 +52,15 @@ The app opens on <http://localhost:5173>.
 ```text
 src/
   api/          Axios client, the local mock backend and one API file per resource
-  components/   Reusable pieces of UI (Sidebar, PageHeader, ...)
+  components/   Reusable pieces of UI (Sidebar, PageHeader, Badge, ConfirmModal, ...)
+  constants/    Fixed lists (task statuses and priorities with labels and colours)
   context/      Shared app state (campusContext, CampusProvider, useCampus)
   data/         Seed data (courses, tasks, profile) for the first run
   layouts/      The page frame (sidebar + content area)
   pages/        One file per screen
+  utils/        Small pure helpers (date formatting, message wording)
   router.jsx    All routes of the app
-  index.css     Global styles and theme colours
+  index.css     Global styles, shared buttons and theme colours
 scripts/
   check-mock-api.mjs  Checks the mock backend from the command line
 ```

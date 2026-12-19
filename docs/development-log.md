@@ -51,3 +51,28 @@ the first line of code to the finished app.
 - Verified: lint clean, build passes, and the dashboard shows 4 courses,
   9 tasks (4 To Do / 2 In Progress / 3 Completed), six upcoming deadlines in
   date order and recent tasks.
+
+## Step 4: courses management (CRUD)
+
+- Built the **Courses** page: a card per course with its name, code,
+  instructor, description, number of tasks and View / Edit / Delete buttons.
+- Built the **course form** used by both `/courses/new` and
+  `/courses/:courseId/edit`: validation messages under each field, an error
+  banner if the API refuses the save, a "Saving..." state and autofocus on
+  the first field (`useRef` bonus).
+- Built the **course detail** page: course info, its task list with priority
+  and status badges, an "Add task" link, and Edit / Delete buttons.
+- Added the reusable **`ConfirmModal`** with `createPortal` (bonus): it is
+  rendered into `document.body`, focuses **Cancel** first so Enter does not
+  delete by accident, closes on Escape or backdrop click, and shows the API
+  error if the delete fails.
+- Deleting a course warns how many of its tasks will be deleted too, and
+  the mock backend removes those tasks together with the course.
+- Added shared pieces: `LoadStatus` (loading / error with "Try again" /
+  content), `Notice` (auto-dismissing success message shown in `RootLayout`),
+  `FormField`, `NotFoundMessage`, shared button classes and message wording
+  in `src/utils/messages.js`.
+- Verified with headless Chrome: create, reload persistence, edit, delete
+  from the detail page, delete from the list (with task warning), Escape and
+  focus behaviour of the portal modal, unknown course ids, and dashboard
+  totals after deleting. All 23 checks pass with no browser errors.

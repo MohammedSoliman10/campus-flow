@@ -1,0 +1,35 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background-color: rgba(15, 23, 42, 0.55);
+}
+
+.dialog {
+  width: min(100%, 430px);
+  padding: 1.35rem 1.4rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.3);
+}
+
+.message {
+  margin: 0.6rem 0 0;
+  color: var(--color-text-muted);
+}
+
+.error {
+  margin: 0.7rem 0 0;
+  color: var(--color-danger);
+  font-size: 0.9rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.6rem;
+  margin-top: 1.25rem;
+}

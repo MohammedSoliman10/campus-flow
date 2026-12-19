@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import * as coursesApi from "../api/coursesApi.js";
 import * as tasksApi from "../api/tasksApi.js";
@@ -19,6 +19,9 @@ export function CampusProvider({ children }) {
   const [profile, setProfile] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState("");
+
+  // Short success message shown after an action, e.g. "Course ... was saved."
+  const [notice, setNotice] = useState("");
 
   // Fetches all three lists. Used on start-up and by "Try again".
   async function fetchEverything() {
@@ -52,6 +55,14 @@ export function CampusProvider({ children }) {
     // eslint-disable-next-line react/set-state-in-effect
     fetchEverything();
   }, []);
+
+  /* ---------- Success notice ---------- */
+
+  function showNotice(message) {
+    setNotice(message);
+  }
+
+  const clearNotice = useCallback(() => setNotice(""), []);
 
   /* ---------- Course actions ---------- */
 
@@ -136,6 +147,9 @@ export function CampusProvider({ children }) {
     isLoading,
     loadError,
     reload,
+    notice,
+    showNotice,
+    clearNotice,
     addCourse,
     editCourse,
     removeCourse,
