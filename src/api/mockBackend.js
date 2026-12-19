@@ -16,11 +16,15 @@
 */
 
 import { SEED_COURSES, SEED_TASKS, SEED_PROFILE } from "../data/seedData.js";
+import {
+  TASK_PRIORITY_OPTIONS,
+  TASK_STATUS_OPTIONS,
+} from "../constants/taskOptions.js";
 
 const STORAGE_KEY = "campus-flow-db";
 
-const TASK_PRIORITIES = ["low", "medium", "high"];
-const TASK_STATUSES = ["todo", "in-progress", "completed"];
+const TASK_PRIORITIES = TASK_PRIORITY_OPTIONS.map((option) => option.value);
+const TASK_STATUSES = TASK_STATUS_OPTIONS.map((option) => option.value);
 
 /* ---------- Storage ---------- */
 
@@ -171,7 +175,6 @@ function handleTasks(method, rawId, action, body, database) {
         dueDate: body.dueDate,
         priority: body.priority,
         status: body.status ?? "todo",
-        createdAt: now,
         updatedAt: now,
       };
 

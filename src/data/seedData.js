@@ -12,6 +12,12 @@ function dateFromToday(days) {
   return date.toISOString().slice(0, 10); // "YYYY-MM-DD"
 }
 
+function timestampDaysAgo(days) {
+  const date = new Date();
+  date.setDate(date.getDate() - days);
+  return date.toISOString();
+}
+
 export const SEED_COURSES = [
   {
     id: 1,
@@ -57,6 +63,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(-6),
     priority: "high",
     status: "completed",
+    updatedAt: timestampDaysAgo(4),
   },
   {
     id: 2,
@@ -66,6 +73,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(2),
     priority: "high",
     status: "in-progress",
+    updatedAt: timestampDaysAgo(0),
   },
   {
     id: 3,
@@ -76,6 +84,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(9),
     priority: "medium",
     status: "todo",
+    updatedAt: timestampDaysAgo(6),
   },
   {
     id: 4,
@@ -85,6 +94,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(1),
     priority: "medium",
     status: "in-progress",
+    updatedAt: timestampDaysAgo(1),
   },
   {
     id: 5,
@@ -94,6 +104,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(5),
     priority: "low",
     status: "todo",
+    updatedAt: timestampDaysAgo(7),
   },
   {
     id: 6,
@@ -103,6 +114,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(-2),
     priority: "medium",
     status: "completed",
+    updatedAt: timestampDaysAgo(2),
   },
   {
     id: 7,
@@ -112,6 +124,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(3),
     priority: "high",
     status: "todo",
+    updatedAt: timestampDaysAgo(5),
   },
   {
     id: 8,
@@ -121,6 +134,7 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(-1),
     priority: "low",
     status: "completed",
+    updatedAt: timestampDaysAgo(3),
   },
   {
     id: 9,
@@ -130,9 +144,9 @@ export const SEED_TASKS = [
     dueDate: dateFromToday(4),
     priority: "medium",
     status: "todo",
+    updatedAt: timestampDaysAgo(8),
   },
 ];
-
 export const SEED_PROFILE = {
   name: "Mariam Hassan",
   email: "mariam.hassan@university.edu",
