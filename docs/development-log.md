@@ -129,3 +129,27 @@ the first line of code to the finished app.
   filters, sort by priority order, URL persistence across reload, invalid URL
   values, trailing spaces while typing, both Clear filters buttons, and
   re-ran the step 4 and step 5 checks. All 22 new checks pass.
+
+## Step 7: profile and settings (light / dark theme)
+
+- Built the **Profile & Settings** page:
+  - a summary card with initials, name, email, university, major, year and
+    chosen theme (reads the saved profile from shared state);
+  - a form to edit the same details, prefilled from the profile, with
+    validation for the name and email, autofocus on the first field
+    (`useRef`), a "Saving..." state and an error banner if the API fails;
+  - two theme cards (Light / Dark) using radio inputs, applied when the
+    form is saved with `PUT /profile`.
+- Added a full **dark theme** through CSS variables: `:root[data-theme="dark"]`
+  in `src/index.css` overrides the colour tokens, with new `--color-on-primary`
+  / `--color-on-danger` tokens so button text stays readable. Theme helpers
+  live in `src/utils/theme.js` and the option list in
+  `src/constants/themeOptions.js`.
+- The chosen theme is stored in the profile (mock API + `localStorage`) and
+  mirrored in its own `campus-flow-theme` key, which `main.jsx` applies before
+  the first paint so dark mode does not flash light while loading.
+- Verified with headless Chrome: prefilled form and summary, autofocus,
+  name/email validation (nothing saved while invalid), editing all details,
+  theme applied only on save, storage updated, summary refreshed, dark theme
+  restored before data loads on reload, dark theme across dashboard / courses
+  / tasks, switching back to Light, and no browser errors. All 28 checks pass.

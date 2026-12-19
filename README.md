@@ -53,12 +53,12 @@ The app opens on <http://localhost:5173>.
 src/
   api/          Axios client, the local mock backend and one API file per resource
   components/   Reusable pieces of UI (Sidebar, PageHeader, Badge, ConfirmModal, ...)
-  constants/    Fixed lists (task statuses and priorities with labels and colours)
+  constants/    Fixed lists (task statuses, priorities, themes with labels)
   context/      Shared app state (campusContext, CampusProvider, useCampus)
   data/         Seed data (courses, tasks, profile) for the first run
   layouts/      The page frame (sidebar + content area)
   pages/        One file per screen
-  utils/        Small pure helpers (date formatting, message wording)
+  utils/        Small helpers (dates, message wording, task filters, theme)
   router.jsx    All routes of the app
   index.css     Global styles, shared buttons and theme colours
 scripts/

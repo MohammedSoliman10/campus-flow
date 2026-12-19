@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import * as coursesApi from "../api/coursesApi.js";
 import * as tasksApi from "../api/tasksApi.js";
 import * as profileApi from "../api/profileApi.js";
+import { applyTheme, rememberTheme } from "../utils/theme.js";
 import { CampusContext } from "./campusContext.js";
 
 /*
@@ -55,6 +56,15 @@ export function CampusProvider({ children }) {
     // eslint-disable-next-line react/set-state-in-effect
     fetchEverything();
   }, []);
+
+  // Keep the page theme in sync with the saved profile (for example after
+  // saving new settings). Before the profile arrives, the theme cached by
+  // main.jsx stays in place.
+  useEffect(() => {
+    if (profile) {
+      applyTheme(profile.theme);
+    }
+  }, [profile]);
 
   /* ---------- Success notice ---------- */
 
@@ -122,6 +132,7 @@ export function CampusProvider({ children }) {
       ...profile,
       ...changes,
     });
+    rememberTheme(savedProfile.theme);
     setProfile(savedProfile);
     return savedProfile;
   }
