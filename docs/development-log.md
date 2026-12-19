@@ -106,3 +106,26 @@ the first line of code to the finished app.
   from a course page with the course preselected, edit, status change on the
   detail page, delete from detail and from the list, unknown task ids, and no
   browser errors. All 31 checks pass.
+
+## Step 6: search, filtering and sorting for tasks
+
+- Added a filter bar on the Tasks page (`TaskFilters`): one search box, three
+  dropdowns (status, priority, course) and a sort dropdown (due date soonest
+  first, or priority highest first). Due date also breaks priority ties.
+- Filters combine: search matches the title (ignoring case), and the status,
+  priority and course conditions must all match.
+- The choices live in the URL (`/tasks?search=lab&status=todo&priority=high&course=3&sort=priority`),
+  so a filtered view survives a reload and can be shared. Default values are
+  left out of the URL, and unknown values in the URL fall back to defaults.
+- Added "Showing X of Y tasks", a "Clear filters" button that keeps the sort
+  choice, and an empty state ("No tasks match your search and filters.")
+  with its own Clear filters button.
+- All filter and sort logic is in pure functions in
+  `src/utils/taskFilters.js`; `TaskFilters` only renders the controls.
+- Found and fixed a typing bug while testing: fast typing in the search box
+  could drop characters because the URL update was deferred. Passing
+  `flushSync: true` to `setSearchParams` makes each change apply immediately.
+- Verified with headless Chrome: search, each filter alone, combined
+  filters, sort by priority order, URL persistence across reload, invalid URL
+  values, trailing spaces while typing, both Clear filters buttons, and
+  re-ran the step 4 and step 5 checks. All 22 new checks pass.

@@ -17,6 +17,11 @@ export const TASK_PRIORITY_OPTIONS = [
   { value: "high", label: "High", tone: "danger" },
 ];
 
+export const TASK_SORT_OPTIONS = [
+  { value: "due-date", label: "Due date (soonest)" },
+  { value: "priority", label: "Priority (highest)" },
+];
+
 export function getStatusOption(value) {
   return (
     TASK_STATUS_OPTIONS.find((option) => option.value === value) ?? {

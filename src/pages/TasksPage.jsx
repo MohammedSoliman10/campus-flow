@@ -1,11 +1,12 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 
 import Badge from "../components/Badge.jsx";
 import ConfirmModal from "../components/ConfirmModal.jsx";
 import LoadStatus from "../components/LoadStatus.jsx";
 import PageHeader from "../components/PageHeader.jsx";
 import StatusSelect from "../components/StatusSelect.jsx";
+import TaskFilters from "../components/TaskFilters.jsx";
 import { getPriorityOption } from "../constants/taskOptions.js";
 import { useCampus } from "../context/useCampus.js";
 import {
@@ -14,18 +15,24 @@ import {
   formatDate,
 } from "../utils/dateHelpers.js";
 import { describeTaskDelete } from "../utils/messages.js";
+import {
+  buildSearchParams,
+  filterAndSortTasks,
+  readFilters,
+} from "../utils/taskFilters.js";
 import styles from "./TasksPage.module.css";
 
 /*
-  All tasks. Each row links to the task and its edit form, has a status
-  dropdown for a quick update and a Delete button that opens the
-  confirmation modal.
+  All tasks with a search / filter / sort bar on top.
 
-  (Search, filtering and sorting controls are added on top of this list in
-  step 6.)
+  The current choices live in the URL (?search=...&status=...&sort=...),
+  so the view survives a reload and can be shared. Each row links to the
+  task and its edit form, has a status dropdown for a quick update and a
+  Delete button that opens the confirmation modal.
 */
 export default function TasksPage() {
   const {
+    courses,
     tasks,
     isLoading,
     loadError,
@@ -35,15 +42,34 @@ export default function TasksPage() {
     showNotice,
   } = useCampus();
 
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = readFilters(searchParams);
+  const visibleTasks = filterAndSortTasks(tasks, filters);
+
   // The task the user asked to delete. null means the modal is closed.
   const [taskToDelete, setTaskToDelete] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState("");
 
-  // Nearest due date first. (Replaced by the sort control in step 6.)
-  const sortedTasks = [...tasks].sort((a, b) =>
-    a.dueDate.localeCompare(b.dueDate)
-  );
+  // Update one or more choices in the URL. Default values are left out.
+  // flushSync applies each change straight away: without it, fast typing
+  // can get ahead of the URL update and lose characters from the search box.
+  function updateFilters(changes) {
+    setSearchParams(buildSearchParams({ ...filters, ...changes }), {
+      replace: true,
+      flushSync: true,
+    });
+  }
+
+  // Clear search and filters, but keep the chosen sort order.
+  function clearFilters() {
+    updateFilters({
+      search: "",
+      status: "all",
+      priority: "all",
+      course: "all",
+    });
+  }
 
   function askToDelete(task) {
     setDeleteError("");
@@ -84,7 +110,7 @@ export default function TasksPage() {
       />
 
       <LoadStatus isLoading={isLoading} error={loadError} onRetry={reload}>
-        {sortedTasks.length === 0 ? (
+        {tasks.length === 0 ? (
           <div className={styles.empty}>
             <p>
               No tasks yet. Add your first task to start tracking your work.
@@ -94,16 +120,40 @@ export default function TasksPage() {
             </Link>
           </div>
         ) : (
-          <ul className={styles.list}>
-            {sortedTasks.map((task) => (
-              <TaskRow
-                key={task.id}
-                task={task}
-                course={findCourse(task.courseId)}
-                onDelete={() => askToDelete(task)}
-              />
-            ))}
-          </ul>
+          <>
+            <TaskFilters
+              filters={filters}
+              courses={courses}
+              visibleCount={visibleTasks.length}
+              totalCount={tasks.length}
+              onChange={updateFilters}
+              onClear={clearFilters}
+            />
+
+            {visibleTasks.length === 0 ? (
+              <div className={styles.empty}>
+                <p>No tasks match your search and filters.</p>
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={clearFilters}
+                >
+                  Clear filters
+                </button>
+              </div>
+            ) : (
+              <ul className={styles.list}>
+                {visibleTasks.map((task) => (
+                  <TaskRow
+                    key={task.id}
+                    task={task}
+                    course={findCourse(task.courseId)}
+                    onDelete={() => askToDelete(task)}
+                  />
+                ))}
+              </ul>
+            )}
+          </>
         )}
       </LoadStatus>
 
